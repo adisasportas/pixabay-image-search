@@ -2,9 +2,9 @@ import { render, screen, fireEvent } from '@testing-library/react';
 import App from './App';
 
 beforeEach(() => {
-  process.env.REACT_APP_PIXABAY_KEY = 'test-key';
+  vi.stubEnv('REACT_APP_PIXABAY_KEY', 'test-key');
   window.history.pushState({}, '', '/');
-  global.fetch = jest.fn(() =>
+  global.fetch = vi.fn(() =>
     Promise.resolve({
       ok: true,
       json: () =>
@@ -25,7 +25,7 @@ test('searching for cats shows images without reloading the page', async () => {
 });
 
 test('other searches are rejected', () => {
-  window.alert = jest.fn();
+  window.alert = vi.fn();
   render(<App />);
   fireEvent.change(screen.getByPlaceholderText(/cats or dogs/i), { target: { value: 'birds' } });
   fireEvent.click(screen.getByText('Search'));

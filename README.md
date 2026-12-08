@@ -16,10 +16,10 @@ React, React Router 6, the Pixabay API.
 
 ```bash
 npm install
-npm start
+npm run dev
 ```
 
-The app opens at http://localhost:3000.
+Requires Node.js 20.19 or newer. The app opens at http://localhost:5173/pixabay-image-search/.
 
 ## Configuration
 

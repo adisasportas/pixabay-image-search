@@ -1,8 +1,8 @@
 import { searchImages } from './pixabayApi';
 
 beforeEach(() => {
-  process.env.REACT_APP_PIXABAY_KEY = 'k';
-  global.fetch = jest.fn(() =>
+  vi.stubEnv('REACT_APP_PIXABAY_KEY', 'k');
+  global.fetch = vi.fn(() =>
     Promise.resolve({
       ok: true,
       json: () => Promise.resolve({ hits: [1, 2, 3, 4, 5, 6].map((id) => ({ id })) }),
@@ -16,6 +16,6 @@ test('returns at most 4 images and encodes the query', async () => {
 });
 
 test('throws without an API key', async () => {
-  delete process.env.REACT_APP_PIXABAY_KEY;
+  vi.stubEnv('REACT_APP_PIXABAY_KEY', '');
   await expect(searchImages('cats')).rejects.toThrow('REACT_APP_PIXABAY_KEY');
 });

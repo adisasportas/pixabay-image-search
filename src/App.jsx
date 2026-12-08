@@ -6,7 +6,7 @@ import NotFound from './components/NotFound';
 export default function App() {
   return (
     <div className="App">
-      <BrowserRouter basename={process.env.PUBLIC_URL}>
+      <BrowserRouter basename={import.meta.env.BASE_URL}>
         <Routes>
           <Route path="/" element={<ImageSearch />} />
           {/* Kept for old links */}
