@@ -1,10 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import styles from "../css/Pixxa.module.css";
+import { ALLOWED_QUERIES, searchImages } from '../services/pixabayApi';
+import styles from '../css/ImageSearch.module.css';
 
-const ALLOWED = ['cats', 'dogs'];
-
-function Pixxa() {
+export default function ImageSearch() {
   const [searchParams, setSearchParams] = useSearchParams();
   const query = (searchParams.get('s') || '').toLowerCase();
   const [input, setInput] = useState(query);
@@ -12,41 +11,27 @@ function Pixxa() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-    if (!ALLOWED.includes(query)) {
-      setImages([]);
-      return;
-    }
-
-    const key = process.env.REACT_APP_PIXABAY_KEY;
-    if (!key) {
-      setError('Missing REACT_APP_PIXABAY_KEY - see README');
-      return;
-    }
-
-    let cancelled = false;
     setError(null);
-    fetch(`https://pixabay.com/api/?key=${key}&q=${encodeURIComponent(query)}&image_type=photo`)
-      .then(response => {
-        if (!response.ok) throw new Error(`HTTP status ${response.status}`);
-        return response.json();
-      })
-      .then(data => {
-        if (!cancelled) setImages((data.hits || []).slice(0, 4));
-      })
-      .catch(err => {
-        if (!cancelled) setError(`Failed to load images: ${err.message}`);
+    if (!ALLOWED_QUERIES.includes(query)) {
+      setImages([]);
+      return undefined;
+    }
+
+    const controller = new AbortController();
+    searchImages(query, { signal: controller.signal })
+      .then(setImages)
+      .catch((err) => {
+        if (err.name !== 'AbortError') setError(`Failed to load images: ${err.message}`);
       });
 
-    return () => {
-      cancelled = true;
-    };
+    // Cancel the request if the query changes before it finishes
+    return () => controller.abort();
   }, [query]);
 
   const handleSearch = (e) => {
     e.preventDefault();
     const value = input.trim().toLowerCase();
-    if (ALLOWED.includes(value)) {
-      // Updates the URL (?s=cats) without reloading the page
+    if (ALLOWED_QUERIES.includes(value)) {
       setSearchParams({ s: value });
     } else {
       alert("Please search for 'cats' or 'dogs' only.");
@@ -67,7 +52,13 @@ function Pixxa() {
       {error && <p role="alert">{error}</p>}
       <div className={styles.imageContainer}>
         {images.map((img) => (
-          <a href={img.largeImageURL} target="_blank" rel="noreferrer" key={img.id} className={styles.imageLink}>
+          <a
+            key={img.id}
+            href={img.largeImageURL}
+            target="_blank"
+            rel="noreferrer"
+            className={styles.imageLink}
+          >
             <img src={img.webformatURL} alt={img.tags || query} className={styles.image} />
           </a>
         ))}
@@ -75,5 +66,3 @@ function Pixxa() {
     </div>
   );
 }
-
-export default Pixxa;

@@ -7,7 +7,10 @@ beforeEach(() => {
   global.fetch = jest.fn(() =>
     Promise.resolve({
       ok: true,
-      json: () => Promise.resolve({ hits: [{ id: 1, tags: 'cute cat', webformatURL: 'a.jpg', largeImageURL: 'a-big.jpg' }] }),
+      json: () =>
+        Promise.resolve({
+          hits: [{ id: 1, tags: 'cute cat', webformatURL: 'a.jpg', largeImageURL: 'a-big.jpg' }],
+        }),
     })
   );
 });

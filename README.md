@@ -4,7 +4,7 @@ A React app that searches the Pixabay API for pictures of cats or dogs and shows
 
 ## How it works
 
-- Open `/Pixxa?s=cats` or `/Pixxa?s=dogs`, or type a search term in the input
+- Open `/?s=cats` or `/?s=dogs`, or type a search term in the input
 - Any other term shows a validation message
 - Unknown routes show a 404 page
 
