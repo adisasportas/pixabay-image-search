@@ -3,7 +3,7 @@ const MAX_RESULTS = 4;
 
 /** Searches Pixabay photos. Throws if the API key is missing or the request fails. */
 export async function searchImages(query, { signal } = {}) {
-  const key = process.env.REACT_APP_PIXABAY_KEY;
+  const key = import.meta.env.REACT_APP_PIXABAY_KEY;
   if (!key) {
     throw new Error('Missing REACT_APP_PIXABAY_KEY - see README');
   }
