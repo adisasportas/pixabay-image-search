@@ -1,21 +1,19 @@
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import './App.css';
-import Pixxa from "./components/Pixxa";
-import Page404 from "./components/Page404";
+import ImageSearch from './components/ImageSearch';
+import NotFound from './components/NotFound';
 
-
-function App() {
+export default function App() {
   return (
     <div className="App">
-    <BrowserRouter>
-    <Routes>
-    <Route path="/" element={<Pixxa />} />
-    <Route path="/Pixxa" element={<Pixxa />} />
-    <Route path="*" element={<Page404 />} />
-    </Routes>
-    </BrowserRouter>
+      <BrowserRouter>
+        <Routes>
+          <Route path="/" element={<ImageSearch />} />
+          {/* Kept for old links */}
+          <Route path="/Pixxa" element={<ImageSearch />} />
+          <Route path="*" element={<NotFound />} />
+        </Routes>
+      </BrowserRouter>
     </div>
   );
 }
-
-export default App;
